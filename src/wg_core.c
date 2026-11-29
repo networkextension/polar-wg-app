@@ -38,6 +38,7 @@
 #include "macos_stubs/sys/rwlock.h"
 #include "macos_stubs/sys/mutex.h"
 #include "allowedips.h"
+#include "icmp_related.h"
 #include "wg_cookie.h"
 #include <libkern/OSByteOrder.h>
 #ifndef htole32
@@ -193,6 +194,7 @@ struct iface_addr {
  * its peer_state via noise_remote_arg, so handlers like wg_decap can
  * recover it from a noise_keypair without walking the peer list. */
 struct peer_state {
+    bool allow_related_icmp;
     /* Identity */
     uint8_t pubkey[WG_KEY_LEN];
 
@@ -593,6 +595,8 @@ static int load_config(const char *path, struct client_config *cfg)
                 peer->has_endpoint = true;
             } else if (strcmp(p, "PersistentKeepalive") == 0) {
                 peer->pk_sec = atoi(eq);
+            } else if (strcmp(p, "AllowRelatedICMP") == 0) {
+                peer->allow_related_icmp = strcmp(eq, "true") == 0 || strcmp(eq, "1") == 0;
             } else if (strcmp(p, "AllowedIPs") == 0) {
                 if (parse_allowed_ips(eq, peer) < 0) {
                     fclose(f);
@@ -2341,7 +2345,9 @@ rx_handle_datagram(tunnel_ctx *ctx, uint8_t *udp_buf, ssize_t n,
                  * the peer that authenticated the packet. */
                 void *aip_owner = aips_lookup_inner_src(
                     ctx->aips, inner_buf, (size_t)inner);
-                if (aip_owner != (void *)src_peer) {
+                if (aip_owner != (void *)src_peer &&
+                    !(src_peer->allow_related_icmp &&
+                      wg_related_icmp4(&ctx->aips->v4, src_peer, inner_buf, (size_t)inner))) {
                     src_peer->rx_dropped_aips++;
                     if (trace_rx) {
                         fprintf(stderr, "[rx#%d] DROP: inner src not in "

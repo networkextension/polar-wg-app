@@ -333,6 +333,16 @@ peer_refresh_once() {
     # send one yet — that keeps us in single-fetch mode, i.e. today's behavior).
     PR_NEWREV=$(jget "$resp" rev)
 
+    # Additive per-route metadata; an older server clears the optional cache.
+    local ROUTE_SETTINGS="$RUNDIR/$IFACE.route-settings.json"
+    if ! plutil -extract route_settings json -o "$ROUTE_SETTINGS.tmp" -- "$resp" 2>/dev/null; then
+        printf '[]\n' > "$ROUTE_SETTINGS.tmp"
+    fi
+    local ROUTE_SETTINGS_CHANGED=0
+    cmp -s "$ROUTE_SETTINGS.tmp" "$ROUTE_SETTINGS" || ROUTE_SETTINGS_CHANGED=1
+    chmod 600 "$ROUTE_SETTINGS.tmp"
+    mv "$ROUTE_SETTINGS.tmp" "$ROUTE_SETTINGS"
+
     local NEW_CONF CUR_CONF="/etc/wireguard/$IFACE.conf"
     NEW_CONF=$(mktemp)
 
@@ -382,12 +392,15 @@ peer_refresh_once() {
             ENDPOINT=$(jget "$resp" "peers.$p.endpoint")
             [[ -n "$ENDPOINT" ]] && echo "Endpoint   = $ENDPOINT"
             echo "AllowedIPs = $AIPS"
+            if [[ "$(jget "$resp" "peers.$p.allow_related_icmp")" == "true" ]]; then
+                echo "AllowRelatedICMP = true"
+            fi
             [[ "$KEEPALIVE" != "0" ]] && echo "PersistentKeepalive = $KEEPALIVE"
             p=$((p + 1))
         done
     } > "$NEW_CONF"
 
-    if [[ -f "$CUR_CONF" ]] && cmp -s "$NEW_CONF" "$CUR_CONF"; then
+    if [[ "$ROUTE_SETTINGS_CHANGED" == 0 && -f "$CUR_CONF" ]] && cmp -s "$NEW_CONF" "$CUR_CONF"; then
         PR_OUTCOME=unchanged
     else
         install -m 0600 "$NEW_CONF" "$CUR_CONF"
