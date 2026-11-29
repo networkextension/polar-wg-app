@@ -37,3 +37,8 @@ config/
 .build/
 build-x86/
 build-uni/
+
+# Private deployment output and Python test caches
+.cache/
+__pycache__/
+*.pyc

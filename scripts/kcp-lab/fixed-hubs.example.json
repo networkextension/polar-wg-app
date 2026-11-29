@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "mode": "arq",
+  "conv": 20261108,
+  "mtu": 1350,
+  "window": 1024,
+  "send_queue_bytes": 1048576,
+  "nodes": [
+    {
+      "name": "macos",
+      "os": "macos",
+      "arch": "arm64",
+      "user": "kcpfwd",
+      "ip": "192.0.2.10",
+      "listen_port": 46001,
+      "kcp_port": 46101,
+      "wg_port": 51820,
+      "binary": "artifacts/kcpfwd-macos-arm64",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "linux",
+      "os": "linux",
+      "arch": "arm64",
+      "user": "kcpfwd",
+      "ip": "192.0.2.20",
+      "listen_port": 46001,
+      "kcp_port": 46101,
+      "wg_port": 51820,
+      "binary_archive": "artifacts/kcpfwd-linux-arm64.tar.gz",
+      "binary_member": "bin/kcpfwd",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
