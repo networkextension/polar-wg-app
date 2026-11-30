@@ -9,6 +9,7 @@ CC      := cc
 AR      := /usr/bin/ar
 ARFLAGS := rcs
 SWIFTC  := swiftc
+SWIFT_RUNTIME_LIBDIR ?= $(dir $(shell xcrun --find swiftc))../lib/swift/macosx
 
 # ── Directories ──────────────────────────────────────────────────────────────
 SRCDIR   := src
@@ -85,13 +86,13 @@ $(BUILDDIR)/libswift_crypto.a: $(SRCDIR)/crypto_bridge.swift | $(BUILDDIR)
 
 # ── wg_core: minimal handshake self-test client ──────────────────────────────
 # Links libwg.a + libswift_crypto.a + CryptoKit framework.
-$(BUILDDIR)/wg_core: $(SRCDIR)/wg_core.c $(BUILDDIR)/libwg.a $(BUILDDIR)/libswift_crypto.a
+$(BUILDDIR)/wg_core: $(SRCDIR)/wg_core.c $(SRCDIR)/icmp_related.h $(BUILDDIR)/libwg.a $(BUILDDIR)/libswift_crypto.a
 	@echo "  CC/LD  $@"
 	$(CC) $(CFLAGS) $(SRCDIR)/wg_core.c \
 	    -L$(BUILDDIR) -lwg -lswift_crypto \
 	    -lpthread \
 	    -framework Foundation -framework CryptoKit \
-	    -L/usr/lib/swift \
+	    -L/usr/lib/swift -L$(SWIFT_RUNTIME_LIBDIR) \
 	    -o $@
 
 # ── wgctl: user-facing CLI (genkey/pubkey/genpsk/up/down/show) ───────────────
@@ -104,7 +105,7 @@ $(BUILDDIR)/wgctl: $(SRCDIR)/wgctl.c $(BUILDDIR)/libwg.a $(BUILDDIR)/libswift_cr
 	    -L$(BUILDDIR) -lwg -lswift_crypto \
 	    -lpthread \
 	    -framework Foundation -framework CryptoKit \
-	    -L/usr/lib/swift \
+	    -L/usr/lib/swift -L$(SWIFT_RUNTIME_LIBDIR) \
 	    -o $@
 
 # ── Install / uninstall ──────────────────────────────────────────────────────

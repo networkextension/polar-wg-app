@@ -96,5 +96,25 @@ while IFS= read -r raw; do
     fi
 done <<< "$CIDR_LIST"
 
+# Apply metadata only to routes present in the accepted peer configuration.
+settings="/var/run/wireguard/$IFACE.route-settings.json"
+if [[ -f "$settings" ]]; then
+    index=0
+    while [[ "$index" -lt 256 ]]; do
+        cidr=$(plutil -extract "$index.cidr" raw -o - -- "$settings" 2>/dev/null) || break
+        mtu=$(plutil -extract "$index.mtu" raw -o - -- "$settings" 2>/dev/null) || break
+        index=$((index+1))
+        [[ "$mtu" =~ ^[0-9]+$ ]] || continue
+        [[ "$mtu" -ge 576 && "$mtu" -le 9000 ]] || continue
+        [[ "$cidr" == 0.0.0.0/0 || "$cidr" == *:* ]] && continue
+        printf '%s\n' "$CIDR_LIST" | grep -Fxq "$cidr" || continue
+        if [[ "$cidr" == */32 ]]; then
+            /sbin/route -q -n change -host "${cidr%/32}" -interface "$UTUN" -mtu "$mtu" || exit 1
+        else
+            /sbin/route -q -n change -net "$cidr" -interface "$UTUN" -mtu "$mtu" || exit 1
+        fi
+    done
+fi
+
 echo "wg-postup[$IFACE]: utun=$UTUN added=$added replaced=$replaced kept=$kept" >&2
 exit 0
