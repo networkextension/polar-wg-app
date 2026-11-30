@@ -18,8 +18,8 @@
 #      bundle id com.change.wg, primary language English).
 #   3. AuthKey_<KEY_ID>.p8 at $HOME/.appstoreconnect/private_keys/
 #      (already in place; override via ASC_KEY_PATH).
-#   4. `make build-ios` from repo root has produced the xcframework
-#      with iOS slices (this script will run it if missing).
+#   4. scripts/build-ios-device-core.sh produces the iOS device slice
+#      without invoking any simulator target (run automatically if missing).
 #
 # Usage:
 #   ./scripts/release-testflight.sh                # full pipeline

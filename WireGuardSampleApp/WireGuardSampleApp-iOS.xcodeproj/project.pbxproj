@@ -14,10 +14,11 @@
 		7B8329EC37AE5C58AA3772ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A4CE34562EA2D699F5ABFC0 /* Assets.xcassets */; };
 		80258DE7BAE9296BA1058518 /* MeshClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958B791B6BA6D6282E15CCE2 /* MeshClient.swift */; };
 		8DF3558A32265BB05FA4D462 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8AFB0D96F982F1AB56FC12 /* ContentView.swift */; };
+		9F7C8D01A66E6CE46A216AE2 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1AF75F9EE4BB79341EC5346 /* PacketTunnelProvider.swift */; };
+		A04FDEE9E15D732DFCC67268 /* Shanghai in Frameworks */ = {isa = PBXBuildFile; productRef = DE035CDC1D1E327CA2F76614 /* Shanghai */; };
 		A598D8799D65B21D512E8112 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 053382E4FECA7CD782692120 /* Network.framework */; };
 		D657F06A9FC2A0C0BCECDAFD /* WireGuardTunnelExtension-iOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 48F9E2D1F66A8E9D78362CAB /* WireGuardTunnelExtension-iOS.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		DA56EFC9D76D3C4A0B8D01CD /* TunnelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B7551856CB04A639B0F569 /* TunnelManager.swift */; };
-		E509A17E7E9D7EC99DE5FE9B /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17228828F32A8E5B37D1D5CB /* PacketTunnelProvider.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,7 +47,6 @@
 
 /* Begin PBXFileReference section */
 		053382E4FECA7CD782692120 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
-		17228828F32A8E5B37D1D5CB /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
 		1A4CE34562EA2D699F5ABFC0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1C8AFB0D96F982F1AB56FC12 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		48F9E2D1F66A8E9D78362CAB /* WireGuardTunnelExtension-iOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "WireGuardTunnelExtension-iOS.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -55,6 +55,7 @@
 		64C40C3A7AF8CDC217ECCDBE /* WireGuardCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = WireGuardCore.xcframework; path = ../build/xcframework/WireGuardCore.xcframework; sourceTree = "<group>"; };
 		78B7551856CB04A639B0F569 /* TunnelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelManager.swift; sourceTree = "<group>"; };
 		958B791B6BA6D6282E15CCE2 /* MeshClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshClient.swift; sourceTree = "<group>"; };
+		B1AF75F9EE4BB79341EC5346 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
 		D344718A33D3AFF6C608AE47 /* NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NetworkExtension.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -74,6 +75,7 @@
 				1444F030BA263048A838DBC6 /* NetworkExtension.framework in Frameworks */,
 				A598D8799D65B21D512E8112 /* Network.framework in Frameworks */,
 				256C2EE510EE8EE90303272E /* WireGuardCore.xcframework in Frameworks */,
+				A04FDEE9E15D732DFCC67268 /* Shanghai in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,10 +92,10 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		2C4B15425919064D37C9FE59 /* Sources */ = {
+		4B2EA0365E3E0B5EBF8E5824 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				17228828F32A8E5B37D1D5CB /* PacketTunnelProvider.swift */,
+				B1AF75F9EE4BB79341EC5346 /* PacketTunnelProvider.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -113,12 +115,21 @@
 		8A60BBD92841849E75328555 = {
 			isa = PBXGroup;
 			children = (
-				C918CDAC4FF45D9E9C2F6B9E /* wg */,
+				927188E2053AE1747C713506 /* polar-wg-app-release-ios-20261130 */,
 				4E5B9C5F8BD3C97B5566F852 /* WireGuardSampleApp */,
 				F0BAB8D39945317E95A7E8E7 /* WireGuardTunnelExtension */,
 				0B3C496131715866FAC2C927 /* Frameworks */,
 				9EDCA9F9ADA9B58DF2384410 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		927188E2053AE1747C713506 /* polar-wg-app-release-ios-20261130 */ = {
+			isa = PBXGroup;
+			children = (
+				B241044431160EFC855FE27B /* NetworkExtension */,
+			);
+			name = "polar-wg-app-release-ios-20261130";
+			path = ..;
 			sourceTree = "<group>";
 		};
 		9EDCA9F9ADA9B58DF2384410 /* Products */ = {
@@ -130,19 +141,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C918CDAC4FF45D9E9C2F6B9E /* wg */ = {
+		B241044431160EFC855FE27B /* NetworkExtension */ = {
 			isa = PBXGroup;
 			children = (
-				D82EBC69B14E37179087CCE2 /* NetworkExtension */,
-			);
-			name = wg;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		D82EBC69B14E37179087CCE2 /* NetworkExtension */ = {
-			isa = PBXGroup;
-			children = (
-				2C4B15425919064D37C9FE59 /* Sources */,
+				4B2EA0365E3E0B5EBF8E5824 /* Sources */,
 			);
 			path = NetworkExtension;
 			sourceTree = "<group>";
@@ -191,6 +193,7 @@
 			);
 			name = "WireGuardTunnelExtension-iOS";
 			packageProductDependencies = (
+				DE035CDC1D1E327CA2F76614 /* Shanghai */,
 			);
 			productName = "WireGuardTunnelExtension-iOS";
 			productReference = 48F9E2D1F66A8E9D78362CAB /* WireGuardTunnelExtension-iOS.appex */;
@@ -224,6 +227,9 @@
 			);
 			mainGroup = 8A60BBD92841849E75328555;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5B53C0E31530C57578F2F06F /* XCRemoteSwiftPackageReference "Shanghai" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9EDCA9F9ADA9B58DF2384410 /* Products */;
 			projectDirPath = "";
@@ -262,7 +268,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E509A17E7E9D7EC99DE5FE9B /* PacketTunnelProvider.swift in Sources */,
+				9F7C8D01A66E6CE46A216AE2 /* PacketTunnelProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,7 +318,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Z9XG3YEP93;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -371,7 +377,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "WireGuardSampleApp-iOS/WireGuardSampleApp.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_PREVIEWS = YES;
+				ENABLE_PREVIEWS = NO;
 				INFOPLIST_FILE = "WireGuardSampleApp-iOS/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.change.wg;
@@ -415,7 +421,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Z9XG3YEP93;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -451,7 +457,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "WireGuardSampleApp-iOS/WireGuardSampleApp.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_PREVIEWS = YES;
+				ENABLE_PREVIEWS = NO;
 				INFOPLIST_FILE = "WireGuardSampleApp-iOS/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.change.wg;
@@ -508,6 +514,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5B53C0E31530C57578F2F06F /* XCRemoteSwiftPackageReference "Shanghai" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yarshure/Shanghai.git";
+			requirement = {
+				kind = revision;
+				revision = c422b65d42e7a31b77cf38d2659f90345d6e8a6f;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DE035CDC1D1E327CA2F76614 /* Shanghai */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5B53C0E31530C57578F2F06F /* XCRemoteSwiftPackageReference "Shanghai" */;
+			productName = Shanghai;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 536178A996B94DFCC43B4D3A /* Project object */;
 }
