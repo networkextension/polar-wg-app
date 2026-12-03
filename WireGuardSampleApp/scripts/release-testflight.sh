@@ -18,8 +18,8 @@
 #      bundle id com.change.wg, primary language English).
 #   3. AuthKey_<KEY_ID>.p8 at $HOME/.appstoreconnect/private_keys/
 #      (already in place; override via ASC_KEY_PATH).
-#   4. `make build-ios` from repo root has produced the xcframework
-#      with iOS slices (this script will run it if missing).
+#   4. scripts/build-ios-device-core.sh produces the iOS device slice
+#      without invoking any simulator target (run automatically if missing).
 #
 # Usage:
 #   ./scripts/release-testflight.sh                # full pipeline
@@ -95,8 +95,8 @@ fail() { echo "✗ $1" >&2; exit 1; }
 
 # ── 0. xcframework with iOS slices ────────────────────────────────────
 if [[ ! -d "$REPO_ROOT/build/xcframework/WireGuardCore.xcframework/ios-arm64" ]]; then
-    banner "make build-ios (xcframework missing)"
-    (cd "$REPO_ROOT" && make build-ios)
+    banner "iOS device core (xcframework missing)"
+    (cd "$REPO_ROOT" && bash scripts/build-ios-device-core.sh)
 fi
 
 # ── 1. Regen project (idempotent) ──────────────────────────────────────
@@ -113,6 +113,8 @@ xcodebuild \
     -project "$XCODEPROJ" \
     -scheme "$SCHEME" \
     -configuration Release \
+    -sdk iphoneos \
+    -derivedDataPath "$BUILD_DIR/DerivedData" \
     -destination 'generic/platform=iOS' \
     -archivePath "$ARCHIVE_PATH" \
     -allowProvisioningUpdates \
@@ -122,6 +124,7 @@ xcodebuild \
     -skipPackagePluginValidation \
     CODE_SIGN_STYLE=Automatic \
     DEVELOPMENT_TEAM="$TEAM_ID" \
+    ENABLE_PREVIEWS=NO \
     archive | tail -8
 
 # ── 3. ExportOptions.plist (manual signing) ────────────────────────────
@@ -166,8 +169,8 @@ APP="$PAYLOAD/WireGuardSampleApp-iOS.app"
 APPEX="$APP/PlugIns/WireGuardTunnelExtension-iOS.appex"
 
 # Drop the new profiles into the bundles
-cp "$HOME/Library/MobileDevice/Provisioning Profiles/f95339bd-99c9-46b8-bbef-0084e44e876f.mobileprovision" "$APP/embedded.mobileprovision"
-cp "$HOME/Library/MobileDevice/Provisioning Profiles/3f0988c6-f133-452b-a271-883b3df4d17c.mobileprovision" "$APPEX/embedded.mobileprovision"
+cp "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/f95339bd-99c9-46b8-bbef-0084e44e876f.mobileprovision" "$APP/embedded.mobileprovision"
+cp "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/3f0988c6-f133-452b-a271-883b3df4d17c.mobileprovision" "$APPEX/embedded.mobileprovision"
 
 # Build entitlements for codesign from the PROJECT's .entitlements
 # files (the canonical set we want), NOT from the profile (which
@@ -197,7 +200,7 @@ d['com.apple.developer.team-identifier'] = team
 with open(path, 'wb') as f: plistlib.dump(d, f)
 PY
 
-DIST_CERT="Apple Distribution: XiangBo Kong (Z9XG3YEP93)"
+DIST_CERT="${DIST_CERT:-4D62BD367CF0001713BE32386C72789382AB5429}"
 
 # Re-sign appex first (codesign needs nested bundles signed first)
 /usr/bin/codesign --force --sign "$DIST_CERT" --timestamp \
